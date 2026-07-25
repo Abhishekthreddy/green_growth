@@ -1,0 +1,2 @@
+# Local development server — has no role in a Vercel deployment
+app/serve.js

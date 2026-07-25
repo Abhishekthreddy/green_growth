@@ -27,6 +27,13 @@ double-click app/index.html
 Verified in headless Chrome: no console errors, page errors, failed requests or
 horizontal overflow at 1560px, 900px or 430px.
 
+### Deploying
+
+There is no build step. `vercel.json` points Vercel's output directory at `app/`, so
+importing the repo and deploying with the default settings is enough — leave **Root
+Directory** empty and **Framework Preset** as *Other*. Any static host works the same
+way: serve the `app/` directory.
+
 ## The sample return
 
 **Jordan Lee — 2025 Individual Tax Return** · 11 fields across 5 sections · 11 source documents.
