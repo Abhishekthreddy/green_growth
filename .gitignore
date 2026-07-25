@@ -1,0 +1,12 @@
+# Assessment material — kept out of the public repo
+AI_Engineer_Case_Study_Updated.pdf
+GreenGrowth JD.txt
+
+# Dependencies / tooling
+node_modules/
+package-lock.json
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
