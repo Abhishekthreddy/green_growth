@@ -3,8 +3,8 @@
 A frontend prototype covering **Challenge 01 (Source Document Traceability)** and
 **Challenge 10 (Trustworthy AI)**.
 
-**Live prototype:** _[replace with the hosted URL]_
-**Walkthrough video:** _[replace with the recording link]_
+- **Live prototype** — https://green-growth-theta.vercel.app/
+- **Walkthrough video** — [Google Drive recording](https://drive.google.com/file/d/1-ISiAeMZxQiG8ZYIo2ABY9F4ytQap5cd/view?usp=drive_link)
 
 A CPA reviews AI-populated values on a tax return, traces each one back to the document
 it came from, sees why the AI is or isn't confident, and either verifies or corrects it.
