@@ -1,8 +1,14 @@
-# Source Document Traceability — frontend prototype
+# Source Document Traceability & Trustworthy AI — frontend prototype
 
-Challenge 01. A CPA reviews AI-populated values on a tax return, traces each one back
-to the document it came from, understands how it was derived, and either verifies or
-corrects it.
+Challenges 01 and 10. In this product they're the same screen, not two separate ones:
+a CPA won't trust an AI-extracted number just because they can trace it to a document —
+they also need to know why the AI is (or isn't) confident, and how to correct it without
+losing the original value. So this build treats traceability and trust as one review
+workspace rather than two disconnected demos.
+
+A CPA reviews AI-populated values on a tax return, traces each one back to the document
+it came from, understands how it was derived, sees the AI's reasoning and confidence,
+and either verifies or corrects it.
 
 The AI extraction, OCR, document parsing, confidence scoring and persistence are all
 mocked. Every **interaction** is real.
@@ -64,6 +70,20 @@ Starting state: **2 of 11 resolved (18%)**, ~31 minutes of estimated review time
    before/after card for each correction. Reachable from the top nav or from the
    toast shown after a correction.
 
+## How this covers Challenge 10 — Trustworthy AI
+
+The same field detail panel that handles traceability is also the trust interface.
+Each of the challenge's six requirements has a direct, named answer in the UI:
+
+| Requirement | Where it lives |
+| --- | --- |
+| What the AI did | "WHAT THE AI DID" — one plain sentence per field, e.g. "Read the single value in Box 1 and placed it on Form 1040, Line 1a without adjustment." |
+| Why it made a recommendation | "EVIDENCE IT USED" — the specific documents, fields and cross-checks behind the value |
+| What evidence supports it | The document viewer on the right, with the exact source region highlighted and labeled "Matched to this field" |
+| What uncertainty exists | A confidence level (High / Medium / Low / Not established) paired with specific reasons — never a bare percentage — plus a "WHERE IT COULD BE WRONG" section |
+| What action they should take | A "RECOMMENDED ACTION" line on every field, e.g. "Confirm the client had a single employer in 2025, then verify" |
+| How to correct the AI without breaking their workflow | **Edit value** preserves the original AI number permanently (visible side-by-side with the correction) and asks for a reason; **Verify**, **Flag issue** and conflict resolution all write to the audit trail instead of silently changing state |
+
 ## What actually works
 
 - Selecting a field updates the centre and right panels together.
@@ -82,7 +102,9 @@ Starting state: **2 of 11 resolved (18%)**, ~31 minutes of estimated review time
   the excluded duplicate invoice opens page 2 of the Meta PDF with the duplicate row
   highlighted.
 - **Conflict resolution** → both sources side by side with their provenance; choosing
-  one carries it to the return and records the rejected source in the audit trail.
+  one carries it to the return and records the rejected source in the audit trail. This
+  is also a deliberate Challenge 10 choice: the AI declines to guess and shows no value
+  at all until a human picks a source.
 - **Missing evidence** → request the document from the client, or link an existing
   upload manually (which moves the field back into the review queue).
 - Review state survives a page refresh via `localStorage`. **Reset demo** in the top
@@ -99,6 +121,10 @@ Starting state: **2 of 11 resolved (18%)**, ~31 minutes of estimated review time
   value at all until a reviewer picks a source — the audit trail records that decision.
 - **Nothing disappears silently.** Corrections, undone verifications and closed issues
   all append to the audit trail rather than replacing what was there.
+- **Traceability and trust share one panel, not two.** Splitting them into separate
+  screens would have meant clicking away from the evidence to read the reasoning, or
+  vice versa — the whole point of both challenges is that a reviewer shouldn't have to
+  choose between them.
 
 ## Code map
 
